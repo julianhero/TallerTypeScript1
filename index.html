@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TV Series</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1>TV Series</h1>
+        <table class="table table-striped" id="seriesTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Channel</th>
+                    <th>Seasons</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" id="avgSeasons"></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <script type="module">
+        import { series } from './data.js';
+
+        const tbody = document.querySelector("#seriesTable tbody");
+
+        series.forEach(serie => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${serie.id}</td>
+                <td>${serie.name}</td>
+                <td>${serie.channel}</td>
+                <td>${serie.seasons}</td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        const avgCell = document.querySelector("#avgSeasons");
+        if (avgCell && series.length > 0) {
+            const totalSeasons = series.reduce((sum, s) => sum + s.seasons, 0);
+            const avg = totalSeasons / series.length;
+            avgCell.textContent = `Promedio de temporadas: ${avg.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
